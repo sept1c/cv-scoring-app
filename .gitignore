@@ -1,3 +1,19 @@
+# virtual env
 venv/
+.venv/
+
+# python cache
 __pycache__/
+*.pyc
+
+# env files (secrets)
 .env
+.env.*
+
+# streamlit secrets (если появятся локально)
+.streamlit/secrets.toml
+
+# OS / editor junk
+.DS_Store
+.vscode/
+.idea/

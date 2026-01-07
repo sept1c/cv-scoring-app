@@ -1,13 +1,14 @@
 import os
 import streamlit as st
 from openai import OpenAI
-
+from dotenv import load_dotenv
 from parse_hh import parse_hh_vacancy, vacancy_to_text
 
 # ===== API KEY =====
+load_dotenv()
 api_key = os.getenv("OPENAI_API_KEY")
 if not api_key:
-    st.error("Не найден OPENAI_API_KEY. Задай в терминале: $env:OPENAI_API_KEY='sk-...'")
+    st.error("Не найден OPENAI_API_KEY. Добавь его в .env или в переменные окружения")
     st.stop()
 
 client = OpenAI(api_key=api_key)
