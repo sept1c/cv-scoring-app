@@ -6,12 +6,19 @@ from parse_hh import parse_hh_vacancy, vacancy_to_text
 
 # ===== API KEY =====
 load_dotenv()
+
+
+
+
 api_key = os.getenv("OPENAI_API_KEY")
 if not api_key:
     st.error("Не найден OPENAI_API_KEY. Добавь его в .env или в переменные окружения")
     st.stop()
 
-client = OpenAI(api_key=api_key)
+client = OpenAI(
+    api_key=api_key,
+    project=os.getenv("OPENAI_PROJECT_ID")
+)
 
 SYSTEM_PROMPT = """
 Проскорь кандидата, насколько он подходит для данной вакансии.
